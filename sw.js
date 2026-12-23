@@ -234,6 +234,9 @@ const isKnownAudioHost = url.href.startsWith(AUDIO_CDN) ||
     return;
   }
 
+  // শব্দে-শব্দে ডেটা js/wbw.js নিজেই IndexedDB-তে রাখে (ভার্সন বদলালেও থাকে), তাই এখানে দ্বিতীয় কপি রাখা হয় না
+  if (url.origin === self.location.origin && url.pathname.includes('/data/wbw/')) return;
+
   if (url.origin === self.location.origin) {
     event.respondWith(cacheFirst(req, SHELL_CACHE_NAME));
     return;

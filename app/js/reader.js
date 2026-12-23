@@ -846,6 +846,7 @@
     rows.push(UI.switchRow({ icon: 'textSize', title: T('উচ্চারণ (বাংলা হরফে)', 'Transliteration'), sub: T('আরবি উচ্চারণের আনুমানিক বাংলা রূপ', 'Approximate pronunciation'), checked: !!state.transliterationMode, onChange: function(v){
       state.transliterationMode = v; try{ saveTransliterationMode(); if(v) markTransliterationUsed(); }catch(e){} Reader.rerender();
     } }));
+    if(window.WordByWord) rows.push(UI.switchRow({ icon: 'translate', title: T('শব্দে শব্দে অর্থ', 'Word-by-word meanings'), sub: T('প্রতিটি আরবি শব্দের নিচে অর্থ', 'A meaning under each Arabic word'), checked: WordByWord.isOn(), onChange: function(v){ WordByWord.setMode(v); } }));
     rows.push(UI.switchRow({ icon: 'palette', title: T('তাজবীদ রং', 'Tajweed colours'), sub: T('সাধারণ নিয়মভিত্তিক আনুমানিক রং — শিক্ষার সহায়ক মাত্র', 'Approximate rule-based colours — a learning aid only'), checked: !!state.tajweedMode, onChange: function(v){
       state.tajweedMode = v; try{ saveTajweedMode(); if(v) markTajweedUsed(); }catch(e){} Reader.rerender();
     } }));
