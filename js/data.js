@@ -52,7 +52,7 @@ const THEMES = [
 
 // Bump the version suffix any time app-shell files change so the service
 // worker picks up a fresh copy instead of serving a stale cached version.
-const SW_VERSION = 'v1.03.03.01809';
+const SW_VERSION = 'v1.03.03.01810';
 const SHELL_CACHE_NAME = `qr-shell-${SW_VERSION}`;
 const API_CACHE_NAME = `qr-api-${SW_VERSION}`;
 const AUDIO_CACHE_NAME = `qr-audio-${SW_VERSION}`;
@@ -102,6 +102,7 @@ const APP_SHELL_CORE = [
   './css/session-security.css',
   './css/ai-tafsir.css',
   './css/ai-tafsir-diagram.css',
+  './css/ai-voice.css',
   './js/data.js',
   './js/platform.js',
   './js/i18n/bn.js',
@@ -119,6 +120,7 @@ const APP_SHELL_CORE = [
   './js/app.js',
   './js/ai-tafsir-diagram.js',
   './js/ai-tafsir.js',
+  './js/ai-voice.js',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];

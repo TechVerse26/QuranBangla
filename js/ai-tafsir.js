@@ -274,6 +274,7 @@ function aiTafsirDeleteConversation(id){
 // সংরক্ষিত একটা কথোপকথন খুলে চ্যাট এরিয়ায় হুবহু রিপ্লে করে (ডায়াগ্রামসহ),
 // চালিয়ে যাওয়ার জন্য প্রস্তুত অবস্থায়।
 function aiTafsirOpenConversation(id){
+  if(typeof aiVoiceReset === 'function') aiVoiceReset();
   let record;
   try{
     const raw = IDBKV.get(AIT_CONV_PREFIX + id);
@@ -547,6 +548,7 @@ function aiTafsirRenderCtxHead(ayahCtx, opts){
 // সবসময় একটা টাটকা/খালি কথোপকথন দিয়ে শুরু হয় (পুরনো চালিয়ে যেতে
 // হিস্ট্রি প্যানেল থেকে aiTafsirOpenConversation ব্যবহার করুন)।
 function openAiTafsirModal(ayahCtx){
+  if(typeof aiVoiceReset === 'function') aiVoiceReset();
   aiTafsirCurrentAyah = ayahCtx || null;
   aiTafsirHistory = [];
   aiTafsirMessages = [];
@@ -631,7 +633,9 @@ function appendAiTafsirBubble(role, text, isError, diagram){
   }
 
   if(role === 'model' && !isError && text && text.trim()){
-    col.appendChild(aiTafsirCopyBtn(text));
+    const copyBtn = aiTafsirCopyBtn(text);
+    // js/ai-voice.js লোড থাকলে কপির পাশে "শুনুন" বাটন
+    col.appendChild(typeof aiVoiceActions === 'function' ? aiVoiceActions(copyBtn, text) : copyBtn);
   }
 
   row.appendChild(col);
@@ -734,6 +738,8 @@ async function sendAiTafsirQuestion(){
   const typingEl = appendAiTafsirTyping();
   aiTafsirAbortController = (typeof AbortController !== 'undefined') ? new AbortController() : null;
 
+  let voiceReply = null; // সফল উত্তর হলে সেটার টেক্সট (ভয়েসে পড়ার জন্য)
+
   try{
     const authPart = await aiTafsirAuthPayload();
     const res = await fetch('/api/ai-tafsir', {
@@ -767,6 +773,7 @@ async function sendAiTafsirQuestion(){
     }
 
     appendAiTafsirBubble('model', data.answer || '', false, data.diagram || null);
+    voiceReply = data.answer || '';
     aiTafsirHistory.push({ role: 'model', parts: [{ text: data.answer || '' }] });
     aiTafsirMessages.push({ role: 'model', text: data.answer || '', diagram: data.diagram || null });
     aiTafsirPersistConversation();
@@ -796,6 +803,7 @@ async function sendAiTafsirQuestion(){
     // সক্রিয় হয়ে যায় (guest_limit_reached), এখানে আবার enable করে দিলে
     // সেই লক ভেঙে যেতো।
     aiTafsirSetSendLoading(false);
+    if(typeof aiVoiceOnReply === 'function') aiVoiceOnReply(voiceReply);
   }
 }
 
