@@ -1,0 +1,17 @@
+/* AI তাফসীর — ভয়েস কন্ট্রোল (অ্যাপের বিদ্যমান রঙ-টোকেন ব্যবহার করে, কোনো glow/gradient নেই) */
+.ait-mic-btn{flex-shrink:0;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  color:var(--ink);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.ait-mic-btn:not([data-state="off"]){background:var(--teal);border-color:var(--teal);color:#fff;}
+.ait-mic-btn[data-state="listening"],.ait-mic-btn[data-state="hearing"]{outline:2px solid var(--gold);outline-offset:2px;animation:aitMicRing 1.2s ease-in-out infinite;}
+@keyframes aitMicRing{50%{outline-offset:5px;}}
+.ait-voicebar{display:flex;align-items:center;gap:8px;padding:6px 14px;font-size:12px;color:var(--ink-soft);flex-shrink:0;}
+.ait-voicebar[hidden],.ait-voicebar [hidden]{display:none;}
+.ait-voice-text{flex:1;min-width:0;}
+.ait-voice-dot{width:8px;height:8px;border-radius:50%;background:var(--ink-soft);flex-shrink:0;}
+.ait-voicebar[data-state="listening"] .ait-voice-dot{background:var(--teal);}
+.ait-voicebar[data-state="hearing"] .ait-voice-dot{background:var(--gold);transform:scale(1.5);}
+.ait-voicebar[data-state="thinking"] .ait-voice-dot{animation:aitDot 1s infinite;}
+.ait-voicebar[data-state="speaking"] .ait-voice-dot{background:var(--gold);animation:aitDot .7s infinite;}
+@keyframes aitDot{50%{opacity:.25;}}
+.ait-voicebar select,.ait-voicebar button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit;padding:4px 9px;cursor:pointer;}
+.ait-actions{display:flex;gap:4px;align-self:flex-start;}
